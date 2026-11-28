@@ -1,0 +1,11 @@
+{
+  "rows": 2200,
+  "columns": 15,
+  "missing_values": {},
+  "duplicate_customer_ids": 0,
+  "duplicate_rows": 0,
+  "out_of_range_values": {},
+  "unknown_categories": {},
+  "churned_count": 643,
+  "churn_rate_pct": 29.23
+}

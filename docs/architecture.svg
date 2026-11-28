@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34495e"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#34495e;stroke-width:1.4;rx:8}
+      .ui{fill:#eaf2fb;stroke:#2e86c1}
+      .svc{fill:#fdf2e9;stroke:#e67e22}
+      .data{fill:#eafaf1;stroke:#27ae60}
+      .off{fill:#f4f6f7;stroke:#7f8c8d;stroke-dasharray:5 4}
+      .title{font-weight:700;font-size:14px;fill:#2c3e50}
+      .sub{fill:#566573;font-size:11.5px}
+      .layer{font-weight:700;font-size:12px;fill:#7f8c8d;letter-spacing:1px}
+      .line{stroke:#34495e;stroke-width:1.4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#2c3e50">AI-Powered Customer Intelligence &amp; Retention Platform - Architecture</text>
+
+  <!-- Users -->
+  <rect class="box" x="60" y="60" width="200" height="54"/>
+  <text class="title" x="160" y="83" text-anchor="middle">Retention analyst / manager</text>
+  <text class="sub" x="160" y="101" text-anchor="middle">web browser</text>
+  <rect class="box" x="520" y="60" width="200" height="54"/>
+  <text class="title" x="620" y="83" text-anchor="middle">External system (CRM)</text>
+  <text class="sub" x="620" y="101" text-anchor="middle">HTTP / JSON</text>
+
+  <!-- Presentation layer -->
+  <text class="layer" x="790" y="170">PRESENTATION</text>
+  <rect class="box ui" x="40" y="140" width="320" height="92"/>
+  <text class="title" x="200" y="163" text-anchor="middle">Streamlit UI  (app/streamlit_app.py)</text>
+  <text class="sub" x="200" y="183" text-anchor="middle">Dashboard · Customer lookup · Score new customer</text>
+  <text class="sub" x="200" y="200" text-anchor="middle">Retention targets · Model performance · History</text>
+  <text class="sub" x="200" y="218" text-anchor="middle">container port 8501</text>
+  <rect class="box ui" x="460" y="140" width="320" height="92"/>
+  <text class="title" x="620" y="163" text-anchor="middle">FastAPI REST API  (api/main.py)</text>
+  <text class="sub" x="620" y="183" text-anchor="middle">GET /health · GET /model · POST /predict</text>
+  <text class="sub" x="620" y="200" text-anchor="middle">GET /customers/{id}/risk · input schema validation</text>
+  <text class="sub" x="620" y="218" text-anchor="middle">container port 8000</text>
+
+  <!-- Service layer -->
+  <text class="layer" x="790" y="290">BUSINESS LOGIC</text>
+  <rect class="box svc" x="40" y="268" width="230" height="92"/>
+  <text class="title" x="155" y="292" text-anchor="middle">Analytics (analytics.py)</text>
+  <text class="sub" x="155" y="312" text-anchor="middle">churn rate, KPIs,</text>
+  <text class="sub" x="155" y="329" text-anchor="middle">segment comparisons</text>
+  <rect class="box svc" x="300" y="268" width="250" height="92"/>
+  <text class="title" x="425" y="292" text-anchor="middle">ChurnService (service.py)</text>
+  <text class="sub" x="425" y="312" text-anchor="middle">validate → score → risk band</text>
+  <text class="sub" x="425" y="329" text-anchor="middle">→ what-if explanation</text>
+  <text class="sub" x="425" y="346" text-anchor="middle">→ recommended actions</text>
+  <rect class="box svc" x="580" y="268" width="200" height="92"/>
+  <text class="title" x="680" y="292" text-anchor="middle">Retention rules</text>
+  <text class="sub" x="680" y="312" text-anchor="middle">(recommend.py)</text>
+  <text class="sub" x="680" y="329" text-anchor="middle">R0-R6 + risk-band</text>
+  <text class="sub" x="680" y="346" text-anchor="middle">priority actions</text>
+
+  <!-- Data layer -->
+  <text class="layer" x="790" y="420">DATA &amp; MODEL</text>
+  <rect class="box data" x="40" y="398" width="230" height="80"/>
+  <text class="title" x="155" y="422" text-anchor="middle">Data access (db.py)</text>
+  <text class="sub" x="155" y="442" text-anchor="middle">SQLite: customers,</text>
+  <text class="sub" x="155" y="459" text-anchor="middle">predictions (audit log)</text>
+  <rect class="box data" x="300" y="398" width="250" height="80"/>
+  <text class="title" x="425" y="422" text-anchor="middle">Model artefact</text>
+  <text class="sub" x="425" y="442" text-anchor="middle">models/churn_model.joblib</text>
+  <text class="sub" x="425" y="459" text-anchor="middle">pipeline + version + thresholds</text>
+  <rect class="box data" x="580" y="398" width="200" height="80"/>
+  <text class="title" x="680" y="422" text-anchor="middle">Configuration</text>
+  <text class="sub" x="680" y="442" text-anchor="middle">environment variables</text>
+  <text class="sub" x="680" y="459" text-anchor="middle">(config.py, .env)</text>
+
+  <!-- Offline pipeline -->
+  <text class="layer" x="790" y="545">OFFLINE TRAINING</text>
+  <rect class="box off" x="40" y="520" width="740" height="70"/>
+  <text class="title" x="410" y="545" text-anchor="middle">customers.xlsx  →  data.py (load + validate)  →  analysis/eda.py (KPIs, charts)  →  analysis/train_model.py</text>
+  <text class="sub" x="410" y="568" text-anchor="middle">features.py flags · stratified 80/20 split · 5-fold CV model selection · test-set evaluation → model artefact + reports/</text>
+
+  <!-- Arrows -->
+  <path class="line" d="M160,114 L160,138"/>
+  <path class="line" d="M620,114 L620,138"/>
+  <path class="line" d="M150,232 L150,266"/>
+  <path class="line" d="M300,232 L380,266"/>
+  <path class="line" d="M560,232 L480,266"/>
+  <path class="line" d="M550,314 L578,314"/>
+  <path class="line" d="M425,360 L425,396"/>
+  <path class="line" d="M330,360 L230,396"/>
+  <path class="line" d="M155,360 L155,396"/>
+  <path class="line" d="M425,520 L425,480"/>
+</svg>

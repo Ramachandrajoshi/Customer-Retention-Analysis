@@ -1,0 +1,395 @@
+{
+  "chosen_model": "Logistic Regression",
+  "model_version": "20261128124728",
+  "selection_rule": "Highest mean 5-fold cross-validated ROC-AUC on the training set",
+  "split": {
+    "train_rows": 1760,
+    "test_rows": 440,
+    "stratified": true,
+    "random_state": 42
+  },
+  "decision_threshold": 0.5,
+  "test_metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.5614,
+    "precision": 0.3351,
+    "recall": 0.5039,
+    "f1": 0.4025,
+    "roc_auc": 0.5725,
+    "confusion_matrix": {
+      "tn": 182,
+      "fp": 129,
+      "fn": 64,
+      "tp": 65
+    }
+  },
+  "baseline_always_no_churn_accuracy": 0.7068,
+  "cross_validation": {
+    "Logistic Regression (raw features only)": {
+      "roc_auc": 0.6249,
+      "recall": 0.5817,
+      "precision": 0.3763,
+      "f1": 0.4567
+    },
+    "Logistic Regression": {
+      "roc_auc": 0.6475,
+      "recall": 0.5973,
+      "precision": 0.396,
+      "f1": 0.476
+    },
+    "Random Forest": {
+      "roc_auc": 0.6408,
+      "recall": 0.5622,
+      "precision": 0.4058,
+      "f1": 0.4703
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.6087,
+      "recall": 0.0953,
+      "precision": 0.4076,
+      "f1": 0.153
+    }
+  },
+  "test_results_all_models": {
+    "Logistic Regression (raw features only)": {
+      "threshold": 0.5,
+      "accuracy": 0.5545,
+      "precision": 0.3333,
+      "recall": 0.5194,
+      "f1": 0.4061,
+      "roc_auc": 0.5593,
+      "confusion_matrix": {
+        "tn": 177,
+        "fp": 134,
+        "fn": 62,
+        "tp": 67
+      }
+    },
+    "Logistic Regression": {
+      "threshold": 0.5,
+      "accuracy": 0.5614,
+      "precision": 0.3351,
+      "recall": 0.5039,
+      "f1": 0.4025,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 182,
+        "fp": 129,
+        "fn": 64,
+        "tp": 65
+      }
+    },
+    "Random Forest": {
+      "threshold": 0.5,
+      "accuracy": 0.5909,
+      "precision": 0.3473,
+      "recall": 0.4496,
+      "f1": 0.3919,
+      "roc_auc": 0.584,
+      "confusion_matrix": {
+        "tn": 202,
+        "fp": 109,
+        "fn": 71,
+        "tp": 58
+      }
+    },
+    "Gradient Boosting": {
+      "threshold": 0.5,
+      "accuracy": 0.7023,
+      "precision": 0.4643,
+      "recall": 0.1008,
+      "f1": 0.1656,
+      "roc_auc": 0.5649,
+      "confusion_matrix": {
+        "tn": 296,
+        "fp": 15,
+        "fn": 116,
+        "tp": 13
+      }
+    }
+  },
+  "threshold_tradeoff": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.4,
+      "precision": 0.319,
+      "recall": 0.9225,
+      "f1": 0.4741,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 57,
+        "fp": 254,
+        "fn": 10,
+        "tp": 119
+      }
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.4341,
+      "precision": 0.3204,
+      "recall": 0.8295,
+      "f1": 0.4622,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 84,
+        "fp": 227,
+        "fn": 22,
+        "tp": 107
+      }
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.4795,
+      "precision": 0.3252,
+      "recall": 0.7209,
+      "f1": 0.4482,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 118,
+        "fp": 193,
+        "fn": 36,
+        "tp": 93
+      }
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.5182,
+      "precision": 0.3306,
+      "recall": 0.6279,
+      "f1": 0.4332,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 147,
+        "fp": 164,
+        "fn": 48,
+        "tp": 81
+      }
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.5614,
+      "precision": 0.3351,
+      "recall": 0.5039,
+      "f1": 0.4025,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 182,
+        "fp": 129,
+        "fn": 64,
+        "tp": 65
+      }
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.6045,
+      "precision": 0.3282,
+      "recall": 0.3333,
+      "f1": 0.3308,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 223,
+        "fp": 88,
+        "fn": 86,
+        "tp": 43
+      }
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.6341,
+      "precision": 0.3367,
+      "recall": 0.2558,
+      "f1": 0.2907,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 246,
+        "fp": 65,
+        "fn": 96,
+        "tp": 33
+      }
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.6591,
+      "precision": 0.3333,
+      "recall": 0.1628,
+      "f1": 0.2188,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 269,
+        "fp": 42,
+        "fn": 108,
+        "tp": 21
+      }
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.6932,
+      "precision": 0.4118,
+      "recall": 0.1085,
+      "f1": 0.1718,
+      "roc_auc": 0.5725,
+      "confusion_matrix": {
+        "tn": 291,
+        "fp": 20,
+        "fn": 115,
+        "tp": 14
+      }
+    }
+  ],
+  "risk_bands": {
+    "medium_from": 0.4,
+    "high_from": 0.6
+  },
+  "test_set_churn_by_risk_band": [
+    {
+      "risk_band": "Low",
+      "customers": 154,
+      "actual_churned": 36,
+      "actual_churn_rate_pct": 23.38
+    },
+    {
+      "risk_band": "Medium",
+      "customers": 188,
+      "actual_churned": 60,
+      "actual_churn_rate_pct": 31.91
+    },
+    {
+      "risk_band": "High",
+      "customers": 98,
+      "actual_churned": 33,
+      "actual_churn_rate_pct": 33.67
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "Low_App_Engagement",
+      "coefficient": 0.717,
+      "importance": 0.717
+    },
+    {
+      "feature": "High_Support_Tickets",
+      "coefficient": 0.5837,
+      "importance": 0.5837
+    },
+    {
+      "feature": "New_Customer_12M",
+      "coefficient": 0.5169,
+      "importance": 0.5169
+    },
+    {
+      "feature": "Low_Satisfaction",
+      "coefficient": 0.4149,
+      "importance": 0.4149
+    },
+    {
+      "feature": "Region_West",
+      "coefficient": 0.2706,
+      "importance": 0.2706
+    },
+    {
+      "feature": "Lapsed_Purchaser_60D",
+      "coefficient": 0.2583,
+      "importance": 0.2583
+    },
+    {
+      "feature": "Payment_Failures_90D",
+      "coefficient": 0.2548,
+      "importance": 0.2548
+    },
+    {
+      "feature": "Region_South",
+      "coefficient": 0.2507,
+      "importance": 0.2507
+    },
+    {
+      "feature": "Region_North",
+      "coefficient": 0.2494,
+      "importance": 0.2494
+    },
+    {
+      "feature": "Repeat_Payment_Failures",
+      "coefficient": 0.2187,
+      "importance": 0.2187
+    },
+    {
+      "feature": "Region_East",
+      "coefficient": 0.1997,
+      "importance": 0.1997
+    },
+    {
+      "feature": "Customer_Segment_Premium",
+      "coefficient": -0.1343,
+      "importance": 0.1343
+    },
+    {
+      "feature": "Tenure_Months",
+      "coefficient": 0.1306,
+      "importance": 0.1306
+    },
+    {
+      "feature": "Days_Since_Last_Purchase",
+      "coefficient": 0.1175,
+      "importance": 0.1175
+    },
+    {
+      "feature": "Discount_Usage_Pct",
+      "coefficient": -0.107,
+      "importance": 0.107
+    },
+    {
+      "feature": "Customer_Segment_Value",
+      "coefficient": -0.1001,
+      "importance": 0.1001
+    },
+    {
+      "feature": "App_Logins_30D",
+      "coefficient": 0.0928,
+      "importance": 0.0928
+    },
+    {
+      "feature": "Age_Group_35-44",
+      "coefficient": 0.0894,
+      "importance": 0.0894
+    },
+    {
+      "feature": "Avg_Response_Hours",
+      "coefficient": -0.0678,
+      "importance": 0.0678
+    },
+    {
+      "feature": "Transactions_90D",
+      "coefficient": 0.0592,
+      "importance": 0.0592
+    },
+    {
+      "feature": "Satisfaction_Score",
+      "coefficient": -0.0435,
+      "importance": 0.0435
+    },
+    {
+      "feature": "Monthly_Spend_INR",
+      "coefficient": -0.0304,
+      "importance": 0.0304
+    },
+    {
+      "feature": "Age_Group_25-34",
+      "coefficient": 0.0294,
+      "importance": 0.0294
+    },
+    {
+      "feature": "Age_Group_55+",
+      "coefficient": -0.0209,
+      "importance": 0.0209
+    },
+    {
+      "feature": "Age_Group_45-54",
+      "coefficient": -0.0122,
+      "importance": 0.0122
+    },
+    {
+      "feature": "Support_Tickets_90D",
+      "coefficient": 0.0022,
+      "importance": 0.0022
+    }
+  ]
+}

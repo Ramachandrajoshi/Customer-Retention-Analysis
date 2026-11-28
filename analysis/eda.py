@@ -1,0 +1,121 @@
+"""Exploratory business analytics (Workbook Activities 3 and 4).
+
+Run:  python analysis/eda.py
+Writes charts to reports/figures/ and a summary to reports/eda_summary.md
+"""
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from churn import analytics, config  # noqa: E402
+from churn.data import CATEGORICAL_FEATURES, NUMERIC_FEATURES, TARGET, data_quality_report, load_customers  # noqa: E402
+
+REPORTS = config.PROJECT_ROOT / "reports"
+FIG = config.FIGURES_DIR
+FIG.mkdir(parents=True, exist_ok=True)
+
+CHURN_COLOR = "#c0392b"
+BASE_COLOR = "#2e86c1"
+
+
+def bar_chart(table, x_col, title, filename, overall):
+    fig, ax = plt.subplots(figsize=(7, 4))
+    labels = table[x_col].astype(str)
+    bars = ax.bar(labels, table["churn_rate_pct"], color=BASE_COLOR)
+    ax.axhline(overall, color=CHURN_COLOR, linestyle="--", linewidth=1.2, label=f"Overall {overall:.1f}%")
+    for bar, value in zip(bars, table["churn_rate_pct"]):
+        ax.text(bar.get_x() + bar.get_width() / 2, value + 0.8, f"{value:.1f}%", ha="center", fontsize=9)
+    ax.set_ylabel("Churn rate (%)")
+    ax.set_title(title)
+    ax.set_ylim(0, max(table["churn_rate_pct"].max() * 1.2, overall * 1.3))
+    ax.legend(loc="upper right")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / filename, dpi=150)
+    plt.close(fig)
+
+
+def main():
+    df = load_customers()
+    quality = data_quality_report(df)
+    overall = analytics.churn_rate(df)
+    kpis = analytics.core_kpis(df)
+
+    segment_tables = {col: analytics.churn_by(df, col) for col in CATEGORICAL_FEATURES}
+    band_tables = {
+        "Satisfaction_Score": analytics.churn_by(df, "Satisfaction_Score"),
+        "Payment_Failures_90D": analytics.churn_by(df, "Payment_Failures_90D"),
+        "Days_Since_Last_Purchase": analytics.churn_by_band(
+            df, "Days_Since_Last_Purchase", [0, 30, 60, 90, 120], ["0-30", "31-60", "61-90", "91-120"]
+        ),
+        "Tenure_Months": analytics.churn_by_band(
+            df, "Tenure_Months", [0, 12, 24, 36, 48, 60], ["0-12", "13-24", "25-36", "37-48", "49-60"]
+        ),
+        "App_Logins_30D": analytics.churn_by_band(
+            df, "App_Logins_30D", [-1, 5, 15, 25, 35], ["0-5", "6-15", "16-25", "26-35"]
+        ),
+    }
+    means = analytics.churned_vs_retained_means(df, NUMERIC_FEATURES)
+
+    # ---- Charts --------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(4.5, 4))
+    counts = df[TARGET].value_counts().sort_index()
+    ax.bar(["Retained", "Churned"], counts.values, color=[BASE_COLOR, CHURN_COLOR])
+    for i, v in enumerate(counts.values):
+        ax.text(i, v + 20, f"{v} ({v / len(df) * 100:.1f}%)", ha="center")
+    ax.set_title("Class balance: churned vs retained")
+    ax.set_ylabel("Customers")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "01_class_balance.png", dpi=150)
+    plt.close(fig)
+
+    bar_chart(segment_tables["Customer_Segment"], "Customer_Segment", "Churn rate by customer segment", "02_churn_by_segment.png", overall)
+    bar_chart(segment_tables["Region"], "Region", "Churn rate by region", "03_churn_by_region.png", overall)
+    bar_chart(segment_tables["Age_Group"], "Age_Group", "Churn rate by age group", "04_churn_by_age_group.png", overall)
+    bar_chart(band_tables["Satisfaction_Score"], "Satisfaction_Score", "Churn rate by satisfaction score (1 = low)", "05_churn_by_satisfaction.png", overall)
+    bar_chart(band_tables["Payment_Failures_90D"], "Payment_Failures_90D", "Churn rate by payment failures (90 days)", "06_churn_by_payment_failures.png", overall)
+    bar_chart(band_tables["Days_Since_Last_Purchase"], "Days_Since_Last_Purchase_band", "Churn rate by days since last purchase", "07_churn_by_recency.png", overall)
+    bar_chart(band_tables["Tenure_Months"], "Tenure_Months_band", "Churn rate by tenure (months)", "08_churn_by_tenure.png", overall)
+    bar_chart(band_tables["App_Logins_30D"], "App_Logins_30D_band", "Churn rate by app logins (30 days)", "09_churn_by_app_logins.png", overall)
+
+    corr = df[NUMERIC_FEATURES + [TARGET]].corr()[TARGET].drop(TARGET).sort_values()
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.barh(corr.index, corr.values, color=[CHURN_COLOR if v > 0 else BASE_COLOR for v in corr.values])
+    ax.axvline(0, color="black", linewidth=0.8)
+    ax.set_title("Correlation of each numeric field with churn")
+    ax.set_xlabel("Pearson correlation with Churned (1 = churned)")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "10_correlation_with_churn.png", dpi=150)
+    plt.close(fig)
+
+    # ---- Written summary -------------------------------------------------------
+    lines = ["# Exploratory Data Analysis Summary", "", "Generated by `analysis/eda.py`.", ""]
+    lines += ["## Data quality", "", "```json", json.dumps(quality, indent=2), "```", ""]
+    lines += ["## Core KPIs", "", "```json", json.dumps(kpis, indent=2), "```", ""]
+    lines += ["## Churn rate by segment", ""]
+    for col, table in {**segment_tables, **band_tables}.items():
+        lines += [f"### {col}", "", table.to_markdown(index=False), ""]
+    lines += ["## Churned vs retained averages", "", means.to_markdown(), ""]
+    lines += ["## Correlation with churn", "", corr.round(3).to_frame("correlation").to_markdown(), ""]
+    (REPORTS / "eda_summary.md").write_text("\n".join(lines), encoding="utf-8")
+    (REPORTS / "data_quality.json").write_text(json.dumps(quality, indent=2), encoding="utf-8")
+
+    print(json.dumps(quality, indent=2))
+    print(json.dumps(kpis, indent=2))
+    for col, table in {**segment_tables, **band_tables}.items():
+        print(f"\n{col}\n{table.to_string(index=False)}")
+    print("\n", means.to_string())
+    print("\n", corr.round(3).to_string())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,33 @@
+# Local "cloud-like" deployment: UI + API containers sharing one data volume.
+#   docker compose up --build
+#   UI:  http://localhost:8501     API docs: http://localhost:8000/docs
+services:
+  ui:
+    build: .
+    image: retention-platform:1.0
+    ports:
+      - "8501:8501"
+    env_file: .env.example
+    volumes:
+      - churn-data:/app/var
+    restart: unless-stopped
+
+  api:
+    image: retention-platform:1.0
+    depends_on:
+      - ui
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+    ports:
+      - "8000:8000"
+    env_file: .env.example
+    volumes:
+      - churn-data:/app/var
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  churn-data:
