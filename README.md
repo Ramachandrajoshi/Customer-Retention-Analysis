@@ -99,3 +99,22 @@ See `reports/model_metrics.json`, `reports/eda_summary.md`, `reports/figures/` a
 | 10 Cloud-native | `Dockerfile`, `docker-compose.yml`, `docs/cloud_deployment.md` |
 | 11 Testing | `tests/test_platform.py`, `docs/test_cases.md` |
 | 12 Findings | Dashboard, Model performance and Retention targets pages |
+
+## Screenshots
+
+### Architecture
+![Architecture](reports/architecture.jpg)
+
+### Application
+| | |
+|---|---|
+| ![Dashboard](reports/app_screenshots/app_dashboard.jpg) Dashboard | ![Dashboard flags](reports/app_screenshots/app_dashboard_flags.jpg) Business-rule flags |
+| ![Customer lookup](reports/app_screenshots/app_customer_lookup.jpg) Customer lookup | ![New customer](reports/app_screenshots/app_new_customer.jpg) Score new customer |
+| ![Retention targets](reports/app_screenshots/app_retention_targets.jpg) Retention targets | ![Prediction history](reports/app_screenshots/app_prediction_history.jpg) Prediction history |
+| ![Model performance](reports/app_screenshots/app_model_performance.jpg) Model performance | ![Threshold trade-off](reports/app_screenshots/app_model_threshold.jpg) Threshold trade-off |
+| ![Model comparison](reports/app_screenshots/app_model_comparison.jpg) Model comparison | |
+
+### Code and tests
+Key code excerpts are in `reports/code_screenshots/`: business flags, pipeline, model split, prediction service, recommendation rules, the `/predict` endpoint and the pytest run (11 passed).
+
+![pytest output](reports/code_screenshots/code_pytest_output.png)
