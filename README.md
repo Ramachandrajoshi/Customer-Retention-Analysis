@@ -41,26 +41,34 @@ retention_platform/
 └── requirements.txt
 ```
 
-## Setup (Windows PowerShell)
-```powershell
-cd D:\cu_online\retention_platform
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
+## Quick start (for evaluators)
+The trained model, the dataset and all reports are in the repository, so the app runs straight after cloning. The app then opens at http://localhost:8501 on your own machine.
 
-## Run
-```powershell
-python analysis/eda.py             # 1. exploratory analysis and charts
-python analysis/train_model.py     # 2. train, compare and evaluate models
-python -m pytest -v                # 3. run the tests
-streamlit run app/streamlit_app.py # 4. web app → http://localhost:8501
-uvicorn api.main:app --port 8000   # 5. (optional) API → http://localhost:8000/docs
-```
-
-With Docker:
-```powershell
+**Option A - Docker (simplest)**
+```bash
+git clone https://github.com/Ramachandrajoshi/Customer-Retention-Analysis.git
+cd Customer-Retention-Analysis
 docker compose up --build
+```
+- Web app: http://localhost:8501
+- API docs: http://localhost:8000/docs
+
+**Option B - Python (3.14 used for development)**
+```powershell
+git clone https://github.com/Ramachandrajoshi/Customer-Retention-Analysis.git
+cd Customer-Retention-Analysis
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py      # web app -> http://localhost:8501
+```
+
+## Other commands
+```powershell
+python -m pytest -q                # run the 11 automated tests
+uvicorn api.main:app --port 8000   # API -> http://localhost:8000/docs
+python analysis/eda.py             # re-run exploratory analysis and charts (optional)
+python analysis/train_model.py     # retrain, compare and evaluate models (optional)
 ```
 
 ## Method in brief
